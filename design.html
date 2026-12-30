@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>bbMenu · UI 设计规范</title>
+  <link rel="stylesheet" href="css/style.css">
+  <style>
+    /* 本页专用样式；设计令牌与组件样式全部复用 css/style.css */
+    body { background: var(--bg-page); }
+    .doc { max-width: 1040px; margin: 0 auto; padding: 56px 32px 96px; }
+    .doc-p a, .doc-note a, .doc-table a { color: var(--brand); }
+
+    .doc-header { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+    .doc-eyebrow { font-size: 13px; color: var(--accent-ink); letter-spacing: .08em; }
+    .doc-title { margin-top: 6px; font-family: var(--font-display); font-size: 36px; font-weight: 700; line-height: 1.25; }
+    .doc-lead { margin-top: 10px; max-width: 620px; font-size: 15px; line-height: 1.7; color: var(--ink-2); }
+    .doc-kw { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .doc-section { margin-top: 28px; padding: 28px 32px 32px; background: var(--bg-card); border-radius: var(--r-lg); box-shadow: var(--shadow-sm); }
+    .doc-h2 { display: flex; align-items: baseline; gap: 10px; font-size: 20px; font-weight: 700; }
+    .doc-h2 i { font-style: normal; font-size: 13px; font-weight: 600; color: var(--brand); font-variant-numeric: tabular-nums; }
+    .doc-h3 { margin-top: 24px; font-size: 14px; font-weight: 600; color: var(--ink-2); }
+    .doc-p { margin-top: 10px; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+    .doc-note { margin-top: 12px; padding: 10px 14px; border-radius: var(--r-sm); background: var(--bg-muted); font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+
+    .doc-grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    .doc-grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+    @media (max-width: 760px) {
+      .doc { padding: 32px 16px 64px; }
+      .doc-section { padding: 22px 18px 24px; }
+      .doc-grid-2, .doc-grid-3 { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    .doc-principle { padding: 16px 18px; border-radius: var(--r-md); background: var(--bg-muted); }
+    .doc-principle b { display: block; font-size: 15px; }
+    .doc-principle p { margin-top: 6px; font-size: 13px; line-height: 1.7; color: var(--ink-2); }
+
+    .doc-flow { margin-top: 16px; overflow-x: auto; }
+    .doc-flow svg { display: block; min-width: 760px; width: 100%; height: auto; }
+
+    .doc-table-wrap { margin-top: 16px; overflow-x: auto; }
+    .doc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    .doc-table th, .doc-table td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--line); vertical-align: top; line-height: 1.6; }
+    .doc-table th { font-weight: 600; color: var(--ink-3); white-space: nowrap; }
+    .doc-table td { color: var(--ink-2); }
+    .doc-table td:first-child { color: var(--ink); font-weight: 600; white-space: nowrap; }
+    .doc-table .num { font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+    .doc-swatches { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
+    .swatch-color { height: 56px; border-radius: var(--r-sm); border: 1px solid var(--line); }
+    .swatch-name { margin-top: 8px; font-size: 13px; font-weight: 600; }
+    .swatch-hex { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    .swatch-use { margin-top: 2px; font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+
+    .doc-type { margin-top: 16px; }
+    .doc-type-row { display: grid; grid-template-columns: 200px 150px minmax(0, 1fr); align-items: baseline; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .doc-type-row span { font-size: 12px; color: var(--ink-3); font-variant-numeric: tabular-nums; }
+    @media (max-width: 760px) { .doc-type-row { grid-template-columns: minmax(0, 1fr); gap: 4px; } }
+
+    .doc-tokens { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 16px; }
+    .doc-token { text-align: center; font-size: 12px; color: var(--ink-3); }
+    .doc-token i { display: block; width: 72px; height: 56px; margin: 0 auto 6px; background: var(--bg-subtle); border: 1px solid var(--line-strong); }
+    .doc-token.is-shadow i { background: #fff; border: 0; }
+    .doc-space { display: flex; align-items: flex-end; gap: 14px; margin-top: 16px; }
+    .doc-space div { text-align: center; font-size: 12px; color: var(--ink-3); }
+    .doc-space i { display: block; width: 28px; margin: 0 auto 6px; background: var(--brand-soft); border: 1px solid var(--brand); border-radius: 3px; }
+
+    .doc-demo { margin-top: 16px; padding: 20px; border-radius: var(--r-md); background: var(--bg-page); }
+    .doc-demo-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+    .doc-demo-row + .doc-demo-row { margin-top: 14px; }
+    .doc-demo-col { display: flex; flex-direction: column; gap: 12px; max-width: 366px; }
+    .doc-demo .cart-bar { position: static; }
+    .doc-demo .tabbar { border-radius: var(--r-md); overflow: hidden; max-width: 366px; }
+    .doc-demo .toast { position: static; transform: none; opacity: 1; }
+    .doc-demo .empty { padding: 28px 24px; }
+    .doc-demo .dish { margin-bottom: 0; }
+    .doc-demo .status-hero { margin: 0; max-width: 358px; }
+    .doc-demo-label { margin-bottom: 10px; font-size: 12px; color: var(--ink-3); }
+
+    .doc-rules { margin-top: 12px; padding-left: 20px; list-style: disc; }
+    .doc-rules li { margin-top: 8px; font-size: 14px; line-height: 1.75; color: var(--ink-2); }
+    .doc-rules b { color: var(--ink); font-weight: 600; }
+    .doc-rules code { padding: 1px 6px; border-radius: var(--r-xs); background: var(--bg-subtle); font-family: ui-monospace, "SFMono-Regular", Consolas, monospace; font-size: 12px; color: var(--ink); }
+    .doc-foot { margin-top: 28px; font-size: 12px; line-height: 1.7; color: var(--ink-3); text-align: center; }
+  </style>
+</head>
+<body>
+
+  <!-- 图标精灵：与原型 js/app.js 里的图标一致 -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5.5v13"/><path d="M5.5 12h13"/></symbol>
+      <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5.5 12h13"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-bowl" viewBox="0 0 24 24"><path d="M3.5 11h17a8.5 8.5 0 0 1-17 0Z"/><path d="M9 20.5h6"/><path d="M8.5 7.5c0-1.4 1-2 1-3.4"/><path d="M12 7.5c0-1.4 1-2 1-3.4"/><path d="M15.5 7.5c0-1.4 1-2 1-3.4"/></symbol>
+      <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M7 3.5h10a1 1 0 0 1 1 1V20l-3-2-3 2-3-2-3 2V4.5a1 1 0 0 1 1-1Z"/><path d="M9.5 8.5h5"/><path d="M9.5 12.5h5"/></symbol>
+      <symbol id="i-cart" viewBox="0 0 24 24"><path d="M3 4.5h2.3l1.7 9.3a1.8 1.8 0 0 0 1.8 1.5h7.5a1.8 1.8 0 0 0 1.7-1.3L20 7.5H6.3"/><circle cx="10" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="doc">
+
+    <header class="doc-header">
+      <div>
+        <div class="doc-eyebrow">UI 设计规范 · 顾客点单端 · v0.1</div>
+        <h1 class="doc-title">bbMenu 私房菜单</h1>
+        <p class="doc-lead">一份只做给一个人的菜单。整体走「温暖家常」路线：米白底色配柿红点缀，装饰只出现在问候区和推荐区，点单区保持干净，让菜品和价格说话。</p>
+        <div class="doc-kw">
+          <span class="tag tag-brand">温暖</span>
+          <span class="tag tag-brand">家常</span>
+          <span class="tag">克制</span>
+          <span class="tag tag-herb">私人感</span>
+        </div>
+      </div>
+      <a class="btn btn-primary" href="index.html">打开可交互原型</a>
+    </header>
+
+    <!-- 1 设计原则 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>01</i>设计原则</h2>
+      <div class="doc-grid-2">
+        <div class="doc-principle">
+          <b>温暖，但不花哨</b>
+          <p>暖色只做点缀，不铺满。列表、订单这些高频区域保持白底和清晰层级。</p>
+        </div>
+        <div class="doc-principle">
+          <b>一屏完成点单</b>
+          <p>分类、菜品、加购都在同一屏；购物车条常驻底部，从选菜到提交不超过三步。</p>
+        </div>
+        <div class="doc-principle">
+          <b>状态一眼可读</b>
+          <p>订单状态同时用颜色、徽标文案和进度条表达，不靠猜。</p>
+        </div>
+        <div class="doc-principle">
+          <b>只给一个人的私人感</b>
+          <p>入口先验邀请码；称呼、公告、推荐菜都由主厨自定义，像对方专属的菜单。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2 页面流程 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>02</i>页面流程</h2>
+      <p class="doc-p">主干是一条线：入口 → 菜单 → 购物车 → 确认订单 → 成功 → 订单。菜品详情和购物车是盖在菜单上的弹层，不新增页面层级。</p>
+      <div class="doc-flow">
+        <svg viewBox="0 0 820 300" role="img" aria-label="页面流程图">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+              <path d="M1 1.5L8.5 5L1 8.5Z" fill="#C9481F"/>
+            </marker>
+          </defs>
+          <g fill="none" stroke="#DCCEB8" stroke-width="2" marker-end="url(#arrow)">
+            <path d="M188 58H230"/>
+            <path d="M396 58H438"/>
+            <path d="M604 58H646"/>
+            <path d="M730 88V194"/>
+            <path d="M648 226H606"/>
+            <path d="M440 226H398"/>
+            <path d="M232 226H190"/>
+          </g>
+          <path d="M314 90V194" fill="none" stroke="#DCCEB8" stroke-width="2" stroke-dasharray="5 5" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+          <text x="324" y="146" font-size="12" fill="#7F7266">Tab 切换 · 再来一单</text>
+
+          <g font-family="inherit">
+            <g>
+              <rect x="24" y="28" width="164" height="60" rx="14" fill="#fff" stroke="#C9481F" stroke-width="1.5"/>
+              <text x="40" y="54" font-size="15" font-weight="600" fill="#2A231D">① 专属入口</text>
+              <text x="40" y="74" font-size="12" fill="#7F7266">邀请码验证</text>
+            </g>
+            <g>
+              <rect x="232" y="28" width="164" height="60" rx="14" fill="#FBE9E1" stroke="#C9481F" stroke-width="1.5"/>
+              <text x="248" y="54" font-size="15" font-weight="600" fill="#2A231D">② 菜单</text>
+              <text x="248" y="74" font-size="12" fill="#7F7266">浏览 · 分类 · 加购</text>
+            </g>
+            <g>
+              <rect x="440" y="28" width="164" height="60" rx="14" fill="#fff" stroke="#DCCEB8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="456" y="54" font-size="15" font-weight="600" fill="#2A231D">③ 菜品详情</text>
+              <text x="456" y="74" font-size="12" fill="#7F7266">选规格（弹层）</text>
+            </g>
+            <g>
+              <rect x="648" y="28" width="164" height="60" rx="14" fill="#fff" stroke="#DCCEB8" stroke-width="1.5" stroke-dasharray="5 4"/>
+              <text x="664" y="54" font-size="15" font-weight="600" fill="#2A231D">④ 购物车</text>
+              <text x="664" y="74" font-size="12" fill="#7F7266">改数量（弹层）</text>
+            </g>
+            <g>
+              <rect x="648" y="196" width="164" height="60" rx="14" fill="#fff" stroke="#C9481F" stroke-width="1.5"/>
+              <text x="664" y="222" font-size="15" font-weight="600" fill="#2A231D">⑤ 确认订单</text>
+              <text x="664" y="242" font-size="12" fill="#7F7266">方式 · 时间 · 备注</text>
+            </g>
+            <g>
+              <rect x="440" y="196" width="164" height="60" rx="14" fill="#fff" stroke="#C9481F" stroke-width="1.5"/>
+              <text x="456" y="222" font-size="15" font-weight="600" fill="#2A231D">⑥ 下单成功</text>
+              <text x="456" y="242" font-size="12" fill="#7F7266">订单号与摘要</text>
+            </g>
+            <g>
+              <rect x="232" y="196" width="164" height="60" rx="14" fill="#fff" stroke="#C9481F" stroke-width="1.5"/>
+              <text x="248" y="222" font-size="15" font-weight="600" fill="#2A231D">⑦ 订单列表</text>
+              <text x="248" y="242" font-size="12" fill="#7F7266">进行中 · 已完成</text>
+            </g>
+            <g>
+              <rect x="24" y="196" width="164" height="60" rx="14" fill="#fff" stroke="#C9481F" stroke-width="1.5"/>
+              <text x="40" y="222" font-size="15" font-weight="600" fill="#2A231D">⑧ 订单详情</text>
+              <text x="40" y="242" font-size="12" fill="#7F7266">状态进度与操作</text>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>页面</th><th>作用</th><th>关键元素</th></tr></thead>
+        <tbody>
+          <tr><td>专属入口</td><td>只让那一个人进来</td><td>厨房名、称呼、邀请码</td></tr>
+          <tr><td>菜单</td><td>浏览与加购</td><td>问候区、公告、主厨推荐、分类栏、菜品卡片、购物车条</td></tr>
+          <tr><td>菜品详情</td><td>看详情、选规格（弹层）</td><td>大图、描述、标签、规格、数量</td></tr>
+          <tr><td>购物车</td><td>核对已选（弹层）</td><td>菜品与规格、步进器、清空</td></tr>
+          <tr><td>确认订单</td><td>补齐用餐信息</td><td>就餐方式、用餐时间、菜品明细、备注</td></tr>
+          <tr><td>下单成功</td><td>确认反馈</td><td>成功图标、订单号、摘要、查看订单</td></tr>
+          <tr><td>订单列表</td><td>查历史订单</td><td>进行中 / 已完成、状态徽标、缩略图、再来一单</td></tr>
+          <tr><td>订单详情</td><td>跟踪进度</td><td>状态进度条、订单信息、菜品明细、取消订单</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <!-- 3 色彩 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>03</i>色彩</h2>
+      <p class="doc-p">底色是米白，不是纯白；墨咖代替纯黑做文字；投影带暖色，不用灰黑。品牌色只用于主操作、价格和选中态，不做大面积铺色。</p>
+
+      <h3 class="doc-h3">品牌与语义色</h3>
+      <div class="doc-swatches">
+        <div><div class="swatch-color" style="background:#C9481F"></div><div class="swatch-name">柿红</div><div class="swatch-hex">#C9481F</div><div class="swatch-use">主按钮、价格、选中态</div></div>
+        <div><div class="swatch-color" style="background:#AE3A15"></div><div class="swatch-name">深柿红</div><div class="swatch-hex">#AE3A15</div><div class="swatch-use">按钮按下态</div></div>
+        <div><div class="swatch-color" style="background:#FBE9E1"></div><div class="swatch-name">浅柿红</div><div class="swatch-hex">#FBE9E1</div><div class="swatch-use">选中底色、问候区渐变</div></div>
+        <div><div class="swatch-color" style="background:#E09422"></div><div class="swatch-name">蜂蜜黄</div><div class="swatch-hex">#E09422</div><div class="swatch-use">推荐角标、购物车数量</div></div>
+        <div><div class="swatch-color" style="background:#FCF0D8"></div><div class="swatch-name">浅蜜黄</div><div class="swatch-hex">#FCF0D8</div><div class="swatch-use">普通标签底、待接单徽标</div></div>
+        <div><div class="swatch-color" style="background:#4F7D53"></div><div class="swatch-name">草本绿</div><div class="swatch-hex">#4F7D53</div><div class="swatch-use">下单成功、已完成</div></div>
+        <div><div class="swatch-color" style="background:#E4EFE4"></div><div class="swatch-name">浅草绿</div><div class="swatch-hex">#E4EFE4</div><div class="swatch-use">清淡标签、成功图标底</div></div>
+      </div>
+
+      <h3 class="doc-h3">中性色</h3>
+      <div class="doc-swatches">
+        <div><div class="swatch-color" style="background:#2A231D"></div><div class="swatch-name">墨咖</div><div class="swatch-hex">#2A231D</div><div class="swatch-use">主文字、购物车条</div></div>
+        <div><div class="swatch-color" style="background:#5C5247"></div><div class="swatch-name">棕灰</div><div class="swatch-hex">#5C5247</div><div class="swatch-use">次要文字</div></div>
+        <div><div class="swatch-color" style="background:#7F7266"></div><div class="swatch-name">浅棕灰</div><div class="swatch-hex">#7F7266</div><div class="swatch-use">描述、时间等元信息</div></div>
+        <div><div class="swatch-color" style="background:#F6F0E6"></div><div class="swatch-name">米白</div><div class="swatch-hex">#F6F0E6</div><div class="swatch-use">页面底色</div></div>
+        <div><div class="swatch-color" style="background:#EFE6D8"></div><div class="swatch-name">暖沙</div><div class="swatch-hex">#EFE6D8</div><div class="swatch-use">分类栏、次级按钮底</div></div>
+        <div><div class="swatch-color" style="background:#ECE2D2"></div><div class="swatch-name">分割线</div><div class="swatch-hex">#ECE2D2</div><div class="swatch-use">卡片内部分隔</div></div>
+      </div>
+      <div class="doc-note">文字对比度：墨咖对白底约 15:1，棕灰约 7.5:1，浅棕灰约 4.7:1，白字对柿红约 4.7:1，均满足正文可读要求。</div>
+    </section>
+
+    <!-- 4 字体 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>04</i>字体与字号</h2>
+      <p class="doc-p">正文用系统无衬线字体（苹方 / 鸿蒙黑体 / 微软雅黑），不引入网络字体。问候区大标题和入口页店名用宋体，只在这两处出现，带一点菜单的仪式感。</p>
+      <div class="doc-type">
+        <div class="doc-type-row"><span>问候区大标题 · 24 / 1.3 · 700 · 宋体</span><span>--font-display</span><div style="font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.3">今天想吃点什么？</div></div>
+        <div class="doc-type-row"><span>导航标题 · 17 / 1.5 · 600</span><span>--font</span><div style="font-size:17px;font-weight:600">我的订单</div></div>
+        <div class="doc-type-row"><span>区块标题 · 17 / 1.5 · 600</span><span>--font</span><div style="font-size:17px;font-weight:600">主厨推荐</div></div>
+        <div class="doc-type-row"><span>菜品名 · 15 / 1.35 · 600</span><span>--font</span><div style="font-size:15px;font-weight:600;line-height:1.35">外婆红烧肉</div></div>
+        <div class="doc-type-row"><span>正文 / 按钮 · 15 / 1.5 · 400–600</span><span>--font</span><div style="font-size:15px">提交订单</div></div>
+        <div class="doc-type-row"><span>辅助说明 · 13 / 1.45 · 400</span><span>--font</span><div style="font-size:13px;line-height:1.45;color:var(--ink-2)">肥而不腻，入口即化</div></div>
+        <div class="doc-type-row"><span>描述与元信息 · 12 / 1.45 · 400</span><span>--font</span><div style="font-size:12px;line-height:1.45;color:var(--ink-3)">BB0001 · 12-30 18:05</div></div>
+        <div class="doc-type-row"><span>标签与角标 · 11 / 1.45 · 600</span><span>--font</span><div><span class="tag tag-brand">招牌</span></div></div>
+      </div>
+      <div class="doc-note">所有数字（价格、数量、时间、订单号）统一开启等宽数字 <code style="font-size:12px">font-variant-numeric: tabular-nums</code>，加购和改数量时数字跳动不抖。</div>
+    </section>
+
+    <!-- 5 圆角 间距 阴影 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>05</i>圆角、间距、阴影</h2>
+      <h3 class="doc-h3">圆角：越大越「软」，卡片 14、弹层 28、按钮和选项全胶囊</h3>
+      <div class="doc-tokens">
+        <div class="doc-token"><i style="border-radius:6px"></i>6 · 标签</div>
+        <div class="doc-token"><i style="border-radius:10px"></i>10 · 图片、输入框</div>
+        <div class="doc-token"><i style="border-radius:14px"></i>14 · 卡片</div>
+        <div class="doc-token"><i style="border-radius:20px"></i>20 · 大区块</div>
+        <div class="doc-token"><i style="border-radius:28px"></i>28 · 弹层</div>
+        <div class="doc-token"><i style="border-radius:999px"></i>胶囊 · 按钮</div>
+      </div>
+      <h3 class="doc-h3">间距：4 的倍数，页面左右留白统一 16</h3>
+      <div class="doc-space">
+        <div><i style="height:4px"></i>4</div>
+        <div><i style="height:8px"></i>8</div>
+        <div><i style="height:12px"></i>12</div>
+        <div><i style="height:16px"></i>16</div>
+        <div><i style="height:20px"></i>20</div>
+        <div><i style="height:24px"></i>24</div>
+      </div>
+      <h3 class="doc-h3">阴影：三层，暖色投影</h3>
+      <div class="doc-tokens">
+        <div class="doc-token is-shadow"><i style="box-shadow:var(--shadow-sm)"></i>卡片 · sm</div>
+        <div class="doc-token is-shadow"><i style="box-shadow:var(--shadow-md)"></i>购物车条 · md</div>
+        <div class="doc-token is-shadow"><i style="box-shadow:var(--shadow-lg)"></i>弹层 · lg</div>
+      </div>
+    </section>
+
+    <!-- 6 组件 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>06</i>核心组件</h2>
+      <p class="doc-p">以下组件直接复用原型样式，不是静态截图，改 <code style="font-size:12px">css/style.css</code> 即可同步变化。</p>
+
+      <h3 class="doc-h3">按钮</h3>
+      <div class="doc-demo">
+        <div class="doc-demo-row">
+          <button class="btn btn-primary">提交订单</button>
+          <button class="btn btn-ghost">回到菜单</button>
+          <button class="btn btn-outline">取消订单</button>
+          <button class="btn btn-primary is-disabled">先选点想吃的</button>
+        </div>
+        <div class="doc-demo-row">
+          <button class="btn btn-sm btn-ghost">再来一单</button>
+          <button class="btn btn-sm btn-outline">取消订单</button>
+          <button class="btn btn-sm btn-outline is-arm">确认取消？</button>
+        </div>
+      </div>
+
+      <h3 class="doc-h3">标签、选项、分段、数量</h3>
+      <div class="doc-demo">
+        <div class="doc-demo-row">
+          <span class="tag">下饭</span>
+          <span class="tag tag-brand">招牌</span>
+          <span class="tag tag-herb">清淡</span>
+          <span class="status-chip status-pending">待接单</span>
+          <span class="status-chip status-accepted">已接单</span>
+          <span class="status-chip status-cooking">备菜中</span>
+          <span class="status-chip status-done">已完成</span>
+          <span class="status-chip status-cancelled">已取消</span>
+        </div>
+        <div class="doc-demo-row">
+          <button class="chip">微辣</button>
+          <button class="chip is-on">中辣</button>
+          <div class="seg"><button class="seg-item is-on">堂食</button><button class="seg-item">外带</button></div>
+          <div class="stepper is-empty">
+            <button class="step-btn minus"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-minus"/></svg></button>
+            <span class="step-qty">0</span>
+            <button class="step-btn plus"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-plus"/></svg></button>
+          </div>
+          <div class="stepper">
+            <button class="step-btn minus"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-minus"/></svg></button>
+            <span class="step-qty">2</span>
+            <button class="step-btn plus"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-plus"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="doc-h3">菜品卡片：正常 / 已售罄</h3>
+      <div class="doc-demo">
+        <div class="doc-grid-2">
+          <div>
+            <div class="doc-demo-label">正常</div>
+            <article class="dish">
+              <div class="dish-media"><img src="assets/dishes/01-hongshaorou.jpg" alt="外婆红烧肉"></div>
+              <div class="dish-body">
+                <h4 class="dish-name">外婆红烧肉</h4>
+                <p class="dish-desc">肥而不腻，入口即化，汤汁拌饭能吃两碗。</p>
+                <div class="dish-tags"><span class="tag tag-brand">招牌</span><span class="tag">炖 2 小时</span></div>
+                <div class="dish-foot">
+                  <span class="price"><small>¥</small>38</span>
+                  <div class="stepper is-empty">
+                    <button class="step-btn minus"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-minus"/></svg></button>
+                    <span class="step-qty">0</span>
+                    <button class="step-btn plus"><svg class="icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><use href="#i-plus"/></svg></button>
+                  </div>
+                </div>
+              </div>
+            </article>
+          </div>
+          <div>
+            <div class="doc-demo-label">已售罄</div>
+            <article class="dish is-soldout">
+              <div class="dish-media"><img src="assets/dishes/12-suanmeitang.jpg" alt="冰镇酸梅汤"><span class="soldout-flag">已售罄</span></div>
+              <div class="dish-body">
+                <h4 class="dish-name">冰镇酸梅汤</h4>
+                <p class="dish-desc">乌梅山楂慢熬，冰镇后酸甜解腻。</p>
+                <div class="dish-tags"><span class="tag">饮品</span></div>
+                <div class="dish-foot">
+                  <span class="price"><small>¥</small>8</span>
+                  <span class="soldout-text">今日售罄</span>
+                </div>
+              </div>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="doc-h3">购物车条：空 / 已选</h3>
+      <div class="doc-demo">
+        <div class="doc-demo-col">
+          <div class="cart-bar is-empty">
+            <button class="cart-btn"><svg class="icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cart"/></svg></button>
+            <div class="cart-sum"><span class="cart-total">未选购菜品</span><span class="cart-hint">看看想吃点什么</span></div>
+            <button class="cart-go">去结算</button>
+          </div>
+          <div class="cart-bar">
+            <button class="cart-btn">
+              <svg class="icon" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-cart"/></svg>
+              <span class="cart-badge">3</span>
+            </button>
+            <div class="cart-sum"><span class="cart-total">¥62</span><span class="cart-hint">共 3 件</span></div>
+            <button class="cart-go">去结算</button>
+          </div>
+        </div>
+      </div>
+
+      <h3 class="doc-h3">订单进度：待接单 / 备菜中</h3>
+      <div class="doc-demo">
+        <div class="doc-grid-2">
+          <section class="status-hero">
+            <div class="status-hero-title">已下单，等主厨接单</div>
+            <div class="status-hero-sub">主厨看到后会第一时间接单</div>
+            <div class="progress">
+              <div class="progress-step is-current"><span class="progress-dot">1</span><span class="progress-label">待接单</span></div>
+              <div class="progress-step"><span class="progress-dot">2</span><span class="progress-label">已接单</span></div>
+              <div class="progress-step"><span class="progress-dot">3</span><span class="progress-label">备菜中</span></div>
+              <div class="progress-step"><span class="progress-dot">4</span><span class="progress-label">已完成</span></div>
+            </div>
+          </section>
+          <section class="status-hero">
+            <div class="status-hero-title">正在厨房里忙活</div>
+            <div class="status-hero-sub">马上就好</div>
+            <div class="progress">
+              <div class="progress-step is-done"><span class="progress-dot"><svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span><span class="progress-label">待接单</span></div>
+              <div class="progress-step is-done"><span class="progress-dot"><svg class="icon" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-check"/></svg></span><span class="progress-label">已接单</span></div>
+              <div class="progress-step is-current"><span class="progress-dot">3</span><span class="progress-label">备菜中</span></div>
+              <div class="progress-step"><span class="progress-dot">4</span><span class="progress-label">已完成</span></div>
+            </div>
+          </section>
+        </div>
+      </div>
+
+      <h3 class="doc-h3">底部导航、轻提示、空状态</h3>
+      <div class="doc-demo">
+        <div class="doc-demo-col">
+          <nav class="tabbar">
+            <button class="tab is-active"><svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-bowl"/></svg>菜单</button>
+            <button class="tab"><svg class="icon" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="#i-receipt"/></svg>订单<span class="tab-badge">1</span></button>
+          </nav>
+          <div><span class="toast is-show">已加入购物车</span></div>
+          <div class="empty">
+            <svg class="empty-art" viewBox="0 0 96 96" fill="none" aria-hidden="true">
+              <circle cx="48" cy="48" r="44" fill="#EFE6D8" opacity=".7"/>
+              <path d="M22 50h52c0 14-12 24-26 24S22 64 22 50Z" fill="#fff" stroke="#DCCEB8" stroke-width="2"/>
+              <path d="M30 50h36" stroke="#C9481F" stroke-width="3" stroke-linecap="round" opacity=".7"/>
+              <path d="M56 24l18 20M62 22l16 18" stroke="#DCCEB8" stroke-width="3" stroke-linecap="round"/>
+            </svg>
+            <div class="empty-title">还没有进行中的订单</div>
+            <div class="empty-sub">想吃什么，去菜单里挑挑吧</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7 交互规则 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>07</i>交互规则</h2>
+      <ul class="doc-rules">
+        <li><b>加购</b>：列表里点「+」直接按默认规格加购，点卡片进详情可改规格。同菜品同规格合并数量，不同规格分行显示。单项数量上限 20。</li>
+        <li><b>减购</b>：数量减到 0 自动移出购物车；列表里点「−」减的是最后加入的那一份规格。</li>
+        <li><b>破坏性操作</b>：清空购物车、取消订单都是「点两次确认」——第一次按钮文案变成「确认清空？/ 确认取消？」，3 秒内再点一次才生效，不弹系统对话框。</li>
+        <li><b>备注</b>：快捷词点选后写入备注框，可以继续手改；再点一次快捷词即移除。</li>
+        <li><b>订单状态</b>：待接单 → 已接单 → 备菜中 → 已完成；只有待接单可以取消，取消后归入「已完成」分组。</li>
+        <li><b>再来一单</b>：把整单菜品重新加入购物车，已售罄的自动跳过并在提示里说明。</li>
+        <li><b>边界状态</b>：售罄菜品置灰且不可加购；空购物车时购物车条为弱化态；空订单列表给插画和入口；图片加载失败退化成暖色占位，不出现破图。</li>
+        <li><b>轻提示</b>：屏幕居中、1.8 秒自动消失，切换页面时立即清除，不把上一页的提示带过来。</li>
+      </ul>
+      <div class="doc-note">原型里没有主厨端，订单状态需要手动推进：订单详情页底部有「演示用：模拟主厨接单」按钮，点一次前进一步。</div>
+    </section>
+
+    <!-- 8 访问策略 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>08</i>「只给一个人」怎么落地</h2>
+      <ul class="doc-rules">
+        <li><b>原型阶段</b>：入口页输入 4 位邀请码，验证通过后记在 <code>sessionStorage</code>，刷新不用重输。演示码是 <code>0826</code>，在 <code>js/data.js</code> 的 <code>shop.inviteCode</code> 里改。</li>
+        <li><b>转成小程序后（推荐）</b>：主厨把菜单页分享给指定好友，页面拿到对方 <code>openid</code>，与主厨预先登记的 <code>openid</code> 比对，不一致就显示「这份菜单不是给你的」。无需对方记邀请码。</li>
+        <li><b>备选</b>：保留邀请码方案，主厨在管理端生成、停用、轮换邀请码，适合对方换设备或临时给第三个人试用的场景。</li>
+      </ul>
+      <div class="doc-note">无论哪种方案，菜品和订单数据都要走服务端鉴权，不能只靠前端校验。</div>
+    </section>
+
+    <!-- 9 迁移 -->
+    <section class="doc-section">
+      <h2 class="doc-h2"><i>09</i>从原型到小程序</h2>
+      <div class="doc-table-wrap"><table class="doc-table">
+        <thead><tr><th>原型文件</th><th>小程序里的对应</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>index.html 里的各个 view</td><td>pages/menu、orders、checkout、success、order-detail</td><td>每个 view 拆成一个页面，tabBar 只留菜单和订单</td></tr>
+          <tr><td>css/style.css</td><td>app.wxss + 各页面 wxss</td><td>WXSS 支持 CSS 变量，设计令牌可以原样保留</td></tr>
+          <tr><td>菜品详情、购物车弹层</td><td>components/dish-sheet、cart-sheet</td><td>改成自定义组件，保留当前的高度与圆角</td></tr>
+          <tr><td>js/data.js</td><td>云数据库或后端接口</td><td>菜品、分类、公告由主厨在管理端维护</td></tr>
+          <tr><td>localStorage 购物车与订单</td><td>wx.setStorageSync + 订单接口</td><td>购物车留本地，订单必须落服务端</td></tr>
+        </tbody>
+      </table></div>
+    </section>
+
+    <p class="doc-foot">bbMenu · 私房菜单 UI 设计规范 v0.1 · 与原型同步维护</p>
+  </div>
+</body>
+</html>
