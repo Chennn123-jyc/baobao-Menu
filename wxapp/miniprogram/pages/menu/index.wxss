@@ -1,0 +1,388 @@
+@import "../../styles/common.wxss";
+
+.menu-scroll {
+  flex: 1;
+  height: 0;
+}
+
+/* 顶部问候卡 */
+.hero {
+  margin: 8rpx 32rpx 32rpx;
+  padding: 28rpx 32rpx 28rpx 40rpx;
+  border-radius: var(--r-lg);
+  background: linear-gradient(135deg, #FBE9E1 0%, #FCF0D8 100%);
+}
+.hero-top {
+  display: flex;
+  align-items: center;
+  gap: 16rpx;
+}
+.hero-text {
+  flex: 1;
+  min-width: 0;
+}
+.hero-greet {
+  font-size: 26rpx;
+  color: var(--accent-ink);
+}
+.hero-title {
+  margin-top: 4rpx;
+  font-family: var(--font-display);
+  font-size: 48rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.hero-art {
+  flex: none;
+  width: 168rpx;
+  height: 168rpx;
+}
+.hero-notice {
+  margin-top: 20rpx;
+  padding: 12rpx 20rpx;
+  display: flex;
+  align-items: flex-start;
+  gap: 10rpx;
+  border-radius: var(--r-sm);
+  background: rgba(255, 255, 255, 0.78);
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: var(--ink-2);
+}
+.hero-notice-icon {
+  flex: none;
+  width: 28rpx;
+  height: 28rpx;
+  margin-top: 2rpx;
+}
+
+/* 主厨推荐横滑 */
+.section-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16rpx;
+  padding: 0 32rpx 16rpx;
+}
+.section-title {
+  font-size: 34rpx;
+  font-weight: 600;
+}
+.section-sub {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+.featured {
+  padding-bottom: 16rpx;
+}
+.featured-track {
+  display: flex;
+  gap: 24rpx;
+  padding: 0 32rpx 12rpx;
+}
+.feat-card {
+  position: relative;
+  flex: none;
+  width: 392rpx;
+  height: 256rpx;
+  border-radius: var(--r-md);
+  overflow: hidden;
+  background: var(--bg-subtle);
+  box-shadow: var(--shadow-sm);
+}
+.feat-img {
+  width: 100%;
+  height: 100%;
+}
+.feat-card::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 64%;
+  background: linear-gradient(to top, rgba(34, 22, 12, 0.74), rgba(34, 22, 12, 0));
+}
+.feat-tag {
+  position: absolute;
+  top: 20rpx;
+  left: 20rpx;
+  z-index: 1;
+  padding: 6rpx 16rpx;
+  border-radius: var(--r-pill);
+  background: var(--accent);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 600;
+  line-height: 32rpx;
+}
+.feat-info {
+  position: absolute;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 20rpx;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16rpx;
+  color: #fff;
+}
+.feat-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.feat-price {
+  flex: none;
+  font-size: 26rpx;
+}
+
+/* 分类 + 菜品 */
+.menu-main {
+  display: flex;
+  align-items: flex-start;
+}
+.cat-nav {
+  position: sticky;
+  top: 0;
+  flex: none;
+  width: 184rpx;
+  height: 640rpx;
+  background: var(--bg-subtle);
+}
+.cat-item {
+  position: relative;
+  height: 104rpx;
+  padding: 0 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26rpx;
+  color: var(--ink-2);
+}
+.cat-item.is-active {
+  background: var(--bg-page);
+  color: var(--ink);
+  font-weight: 600;
+}
+.cat-item.is-active::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 6rpx;
+  height: 36rpx;
+  margin-top: -18rpx;
+  border-radius: 0 6rpx 6rpx 0;
+  background: var(--brand);
+}
+.cat-badge {
+  position: absolute;
+  top: 16rpx;
+  right: 16rpx;
+  min-width: 32rpx;
+  height: 32rpx;
+  padding: 0 8rpx;
+  border-radius: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+  color: #fff;
+  font-size: 20rpx;
+  font-weight: 700;
+}
+
+.dish-list {
+  flex: 1;
+  min-width: 0;
+  padding: 0 24rpx 240rpx;
+}
+.cat-section-title {
+  padding: 28rpx 8rpx 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--ink-3);
+}
+.dish {
+  display: flex;
+  gap: 24rpx;
+  padding: 24rpx;
+  margin-bottom: 20rpx;
+  background: var(--bg-card);
+  border-radius: var(--r-md);
+  box-shadow: var(--shadow-sm);
+}
+.dish-media {
+  position: relative;
+  flex: none;
+  width: 184rpx;
+  height: 184rpx;
+  border-radius: var(--r-sm);
+  overflow: hidden;
+  background: var(--bg-subtle);
+}
+.dish-img {
+  width: 100%;
+  height: 100%;
+}
+.dish-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.dish-name {
+  font-size: 30rpx;
+  font-weight: 600;
+  line-height: 1.35;
+}
+.dish-desc {
+  margin-top: 4rpx;
+  font-size: 24rpx;
+  line-height: 1.45;
+  color: var(--ink-3);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.dish-tags {
+  margin-top: 12rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8rpx;
+}
+.dish-foot {
+  margin-top: auto;
+  padding-top: 16rpx;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.soldout-flag {
+  position: absolute;
+  left: 0;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(42, 35, 29, 0.44);
+  color: #fff;
+  font-size: 24rpx;
+  font-weight: 600;
+}
+.soldout-text {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+.dish.is-soldout .dish-name,
+.dish.is-soldout .price {
+  color: var(--ink-3);
+}
+.dish.is-soldout .dish-img {
+  filter: grayscale(0.85);
+}
+
+/* 悬浮购物车条 */
+.cart-bar {
+  position: fixed;
+  left: 24rpx;
+  right: 24rpx;
+  bottom: 24rpx;
+  z-index: 30;
+  height: 108rpx;
+  padding: 0 12rpx 0 16rpx;
+  display: flex;
+  align-items: center;
+  border-radius: var(--r-pill);
+  background: var(--ink);
+  color: #fff;
+  box-shadow: var(--shadow-md);
+}
+.cart-btn {
+  position: relative;
+  flex: none;
+  width: 88rpx;
+  height: 88rpx;
+  margin-top: -20rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--brand);
+  box-shadow: 0 8rpx 24rpx rgba(201, 72, 31, 0.45);
+}
+.cart-icon {
+  width: 44rpx;
+  height: 44rpx;
+}
+.cart-badge {
+  position: absolute;
+  top: -8rpx;
+  right: -8rpx;
+  min-width: 36rpx;
+  height: 36rpx;
+  padding: 0 10rpx;
+  border-radius: 18rpx;
+  border: 4rpx solid var(--ink);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent);
+  color: #fff;
+  font-size: 22rpx;
+  font-weight: 700;
+}
+.cart-sum {
+  margin-left: 24rpx;
+  display: flex;
+  flex-direction: column;
+  line-height: 1.25;
+}
+.cart-total {
+  font-size: 34rpx;
+  font-weight: 700;
+}
+.cart-hint {
+  font-size: 22rpx;
+  color: rgba(255, 255, 255, 0.62);
+}
+.cart-go {
+  margin-left: auto;
+  height: 84rpx;
+  padding: 0 44rpx;
+  border-radius: var(--r-pill);
+  display: flex;
+  align-items: center;
+  background: var(--brand);
+  color: #fff;
+  font-size: 30rpx;
+  font-weight: 600;
+}
+.cart-bar.is-empty .cart-btn {
+  background: #4A4038;
+  box-shadow: none;
+}
+.cart-bar.is-empty .cart-total {
+  font-size: 28rpx;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.6);
+}
+.cart-bar.is-empty .cart-go {
+  background: rgba(255, 255, 255, 0.14);
+  color: rgba(255, 255, 255, 0.5);
+}
+
+/* 空菜单 */
+.state {
+  padding: 96rpx 48rpx;
+  text-align: center;
+  font-size: 26rpx;
+  color: var(--ink-3);
+}

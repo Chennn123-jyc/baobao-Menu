@@ -1,0 +1,75 @@
+@import "../../styles/common.wxss";
+
+.success {
+  height: auto;
+  min-height: 100vh;
+  align-items: center;
+  padding: 88rpx 48rpx 48rpx;
+  text-align: center;
+}
+.success-ring {
+  width: 152rpx;
+  height: 152rpx;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--herb-soft);
+  animation: pop 0.45s cubic-bezier(0.2, 1.4, 0.4, 1);
+}
+.success-icon {
+  width: 76rpx;
+  height: 76rpx;
+}
+.success-title {
+  margin-top: 32rpx;
+  font-size: 44rpx;
+  font-weight: 700;
+}
+.success-sub {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: var(--ink-3);
+}
+
+/* 订单小票：顾客就是截这一块发给主厨 */
+.receipt {
+  width: 100%;
+  margin: 44rpx 0 0;
+  text-align: left;
+}
+.receipt-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24rpx;
+  padding: 24rpx 32rpx 0;
+}
+.receipt-shop {
+  font-size: 32rpx;
+  font-weight: 700;
+}
+.receipt-no {
+  font-size: 24rpx;
+  color: var(--ink-3);
+}
+
+.success-actions {
+  width: 100%;
+  margin-top: auto;
+  padding-top: 48rpx;
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+}
+
+@keyframes pop {
+  from {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

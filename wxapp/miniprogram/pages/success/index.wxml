@@ -1,0 +1,45 @@
+<view class="page success">
+  <view class="success-ring">
+    <image class="success-icon" src="/images/icons/check.svg" mode="aspectFit" />
+  </view>
+  <view class="success-title">下单成功</view>
+  <view class="success-sub">截图或复制下面的订单，发给主厨就行</view>
+
+  <view class="card receipt" wx:if="{{order}}">
+    <view class="receipt-head">
+      <text class="receipt-shop">{{shop.name}}</text>
+      <text class="receipt-no">{{order.no}}</text>
+    </view>
+    <view class="row">
+      <text class="row-label">下单时间</text>
+      <text class="row-value">{{order.createdText}}</text>
+    </view>
+    <view class="row">
+      <text class="row-label">就餐安排</text>
+      <text class="row-value">{{order.dineType}} · {{order.dineTime}}</text>
+    </view>
+    <view class="order-item" wx:for="{{order.items}}" wx:key="key">
+      <image class="order-thumb" src="{{item.img}}" mode="aspectFill" />
+      <view class="order-item-main">
+        <view class="order-item-name">{{item.name}}</view>
+        <view class="order-item-spec" wx:if="{{item.choicesText}}">{{item.choicesText}}</view>
+      </view>
+      <text class="order-item-qty">×{{item.qty}}</text>
+      <text class="order-item-sub">{{item.subText}}</text>
+    </view>
+    <view class="row" wx:if="{{order.note}}">
+      <text class="row-label">备注</text>
+      <text class="row-value">{{order.note}}</text>
+    </view>
+    <view class="card-foot-row">
+      <text>共 {{order.count}} 件</text>
+      <text>合计 <text class="card-foot-total">{{order.totalText}}</text></text>
+    </view>
+  </view>
+
+  <view class="success-actions">
+    <view class="btn btn-primary btn-block" wx:if="{{order}}" bindtap="copy">复制订单文字</view>
+    <view class="btn btn-ghost btn-block" wx:if="{{order}}" bindtap="openOrder">查看订单</view>
+    <view class="btn btn-ghost btn-block" bindtap="backToMenu">回到菜单</view>
+  </view>
+</view>

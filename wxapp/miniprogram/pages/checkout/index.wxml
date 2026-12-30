@@ -1,0 +1,52 @@
+<view class="page">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="card">
+      <view class="field">
+        <view class="field-label">就餐方式</view>
+        <view class="seg">
+          <view class="seg-item {{dineType === t ? 'is-on' : ''}}" wx:for="{{dineTypes}}" wx:for-item="t" wx:key="*this" data-val="{{t}}" bindtap="pickDineType">{{t}}</view>
+        </view>
+      </view>
+      <view class="field">
+        <view class="field-label">用餐时间</view>
+        <view class="chip-row">
+          <view class="chip {{dineTime === t ? 'is-on' : ''}}" wx:for="{{dineTimes}}" wx:for-item="t" wx:key="*this" data-val="{{t}}" bindtap="pickDineTime">{{t}}</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="order-item" wx:for="{{items}}" wx:key="key">
+        <image class="order-thumb" src="{{item.img}}" mode="aspectFill" />
+        <view class="order-item-main">
+          <view class="order-item-name">{{item.name}}</view>
+          <view class="order-item-spec" wx:if="{{item.choicesText}}">{{item.choicesText}}</view>
+        </view>
+        <text class="order-item-qty">×{{item.qty}}</text>
+        <text class="order-item-sub">{{item.subText}}</text>
+      </view>
+      <view class="card-foot-row">
+        <text>共 {{count}} 件</text>
+        <text>合计 <text class="card-foot-total">{{totalText}}</text></text>
+      </view>
+    </view>
+
+    <view class="card">
+      <view class="field">
+        <view class="field-label">备注</view>
+        <view class="chip-row">
+          <view class="chip {{item.on ? 'is-on' : ''}}" wx:for="{{chips}}" wx:key="t" data-val="{{item.t}}" bindtap="toggleNote">{{item.t}}</view>
+        </view>
+        <textarea class="note-input" maxlength="80" placeholder="口味、忌口、想说的话都可以写在这" value="{{note}}" bindinput="onNote" />
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="bottom-bar">
+    <view class="bottom-sum">
+      <text class="bottom-total">{{totalText}}</text>
+      <text class="bottom-sub">共 {{count}} 件</text>
+    </view>
+    <view class="btn btn-primary" bindtap="submit">提交订单</view>
+  </view>
+</view>

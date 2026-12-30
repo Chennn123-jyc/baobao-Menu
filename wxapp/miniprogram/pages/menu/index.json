@@ -1,0 +1,7 @@
+{
+  "navigationBarTitleText": "bbMenu 私厨",
+  "usingComponents": {
+    "dish-sheet": "/components/dish-sheet/index",
+    "cart-sheet": "/components/cart-sheet/index"
+  }
+}

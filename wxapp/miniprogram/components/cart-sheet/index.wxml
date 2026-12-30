@@ -1,0 +1,26 @@
+<view class="sheet-layer {{show ? 'is-open' : ''}}">
+  <view class="sheet-mask" bindtap="close"></view>
+  <view class="sheet is-cart">
+    <view class="sheet-handle"></view>
+    <view class="cart-sheet-head">
+      <text class="cart-sheet-title">已选菜品<text class="cart-sheet-count">{{count}} 件</text></text>
+      <view class="cart-clear {{armed ? 'is-arm' : ''}}" bindtap="tapClear">{{armed ? '确认清空？' : '清空'}}</view>
+    </view>
+
+    <scroll-view class="sheet-body cart-items" scroll-y>
+      <view class="cart-item" wx:for="{{cart}}" wx:key="key">
+        <image class="order-thumb" src="{{item.img}}" mode="aspectFill" />
+        <view class="cart-item-main">
+          <view class="cart-item-name">{{item.name}}</view>
+          <view class="cart-item-spec" wx:if="{{item.choicesText}}">{{item.choicesText}}</view>
+          <view class="cart-item-price">{{item.subText}}</view>
+        </view>
+        <view class="stepper">
+          <view class="step-btn minus" data-key="{{item.key}}" data-delta="-1" bindtap="step">−</view>
+          <text class="step-qty">{{item.qty}}</text>
+          <view class="step-btn plus" data-key="{{item.key}}" data-delta="1" bindtap="step">+</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

@@ -1,0 +1,35 @@
+<view class="page">
+  <scroll-view class="page-scroll" scroll-y>
+    <view class="orders-head">
+      <view class="seg">
+        <view class="seg-item {{tab === 'active' ? 'is-on' : ''}}" data-tab="active" bindtap="pickTab">进行中{{activeCount ? ' ' + activeCount : ''}}</view>
+        <view class="seg-item {{tab === 'past' ? 'is-on' : ''}}" data-tab="past" bindtap="pickTab">已完成{{pastCount ? ' ' + pastCount : ''}}</view>
+      </view>
+    </view>
+
+    <view class="card order-card" wx:for="{{list}}" wx:key="_id">
+      <view class="order-card-head" data-id="{{item._id}}" bindtap="openOrder">
+        <text class="order-no">{{item.no}} · {{item.createdText}}</text>
+        <text class="status-chip status-{{item.status}}">{{item.statusLabel}}</text>
+      </view>
+      <view class="order-card-thumbs" data-id="{{item._id}}" bindtap="openOrder">
+        <image class="order-thumb" wx:for="{{item.thumbs}}" wx:for-item="thumb" wx:key="*this" src="{{thumb}}" mode="aspectFill" />
+        <text class="order-more" wx:if="{{item.items.length > 4}}">等 {{item.items.length}} 道菜</text>
+      </view>
+      <view class="order-card-foot">
+        <text class="order-meta">共 {{item.count}} 件，合计 <text class="order-total">{{item.totalText}}</text></text>
+        <view class="order-actions">
+          <view class="btn btn-sm btn-outline {{armedId === item._id ? 'is-arm' : ''}}" wx:if="{{item.status === 'pending'}}" data-id="{{item._id}}" bindtap="cancel">{{armedId === item._id ? '确认取消？' : '取消订单'}}</view>
+          <view class="btn btn-sm btn-ghost" data-id="{{item._id}}" bindtap="reorder">再来一单</view>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{!list.length}}">
+      <image class="empty-art" src="/images/icons/empty.svg" mode="aspectFit" />
+      <view class="empty-title">{{tab === 'active' ? '还没有进行中的订单' : '还没有已完成的订单'}}</view>
+      <view class="empty-sub">想吃什么，去菜单里挑挑吧</view>
+      <view class="btn btn-ghost btn-sm" bindtap="goMenu">去看看菜单</view>
+    </view>
+  </scroll-view>
+</view>

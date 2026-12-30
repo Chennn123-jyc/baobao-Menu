@@ -1,0 +1,90 @@
+<view class="page menu-page">
+  <scroll-view class="menu-scroll" id="menuScroll" scroll-y scroll-with-animation scroll-top="{{scrollTop}}" bindscroll="onScroll">
+    <view id="menuInner">
+      <view class="hero">
+        <view class="hero-top">
+          <view class="hero-text">
+            <view class="hero-greet">Hi，{{shop.guest}}</view>
+            <view class="hero-title">{{shop.greeting}}</view>
+          </view>
+          <image class="hero-art" src="/images/icons/hero.svg" mode="aspectFit" />
+        </view>
+        <view class="hero-notice" wx:if="{{shop.notice}}">
+          <image class="hero-notice-icon" src="/images/icons/clock.svg" mode="aspectFit" />
+          <text>{{shop.notice}}</text>
+        </view>
+      </view>
+
+      <view class="featured" wx:if="{{featured.length}}">
+        <view class="section-head">
+          <text class="section-title">主厨推荐</text>
+          <text class="section-sub">今天最拿手的几道</text>
+        </view>
+        <scroll-view class="featured-track" scroll-x enable-flex>
+          <view class="feat-card" wx:for="{{featured}}" wx:key="_id" data-id="{{item._id}}" bindtap="openDish">
+            <image class="feat-img" src="{{item.img}}" mode="aspectFill" />
+            <view class="feat-tag">推荐</view>
+            <view class="feat-info">
+              <text class="feat-name">{{item.name}}</text>
+              <text class="feat-price">¥{{item.price}}</text>
+            </view>
+          </view>
+        </scroll-view>
+      </view>
+
+      <view class="state" wx:if="{{!cats.length}}">菜单还是空的，等主厨上菜吧</view>
+
+      <view class="menu-main" wx:if="{{cats.length}}">
+        <scroll-view class="cat-nav" scroll-y>
+          <view class="cat-item {{activeCat === item.id ? 'is-active' : ''}}" wx:for="{{cats}}" wx:key="id" data-cat="{{item.id}}" bindtap="pickCat">
+            {{item.name}}
+            <text class="cat-badge" wx:if="{{item.qty}}">{{item.qty}}</text>
+          </view>
+        </scroll-view>
+
+        <view class="dish-list">
+          <view class="cat-section" id="sec-{{cat.id}}" wx:for="{{cats}}" wx:for-item="cat" wx:key="id">
+            <view class="cat-section-title">{{cat.name}}</view>
+            <view class="dish {{dish.soldOut ? 'is-soldout' : ''}}" wx:for="{{cat.dishes}}" wx:for-item="dish" wx:key="_id" data-id="{{dish._id}}" bindtap="openDish">
+              <view class="dish-media">
+                <image class="dish-img" src="{{dish.img}}" mode="aspectFill" />
+                <view class="soldout-flag" wx:if="{{dish.soldOut}}">已售罄</view>
+              </view>
+              <view class="dish-body">
+                <view class="dish-name">{{dish.name}}</view>
+                <view class="dish-desc">{{dish.desc}}</view>
+                <view class="dish-tags">
+                  <text class="tag {{tag.cls}}" wx:for="{{dish.tagList}}" wx:for-item="tag" wx:key="t">{{tag.t}}</text>
+                </view>
+                <view class="dish-foot">
+                  <text class="price"><text class="price-yen">¥</text>{{dish.price}}</text>
+                  <text class="soldout-text" wx:if="{{dish.soldOut}}">今日售罄</text>
+                  <view class="stepper {{dish.qty ? '' : 'is-empty'}}" wx:else catchtap="noop">
+                    <view class="step-btn minus" data-id="{{dish._id}}" catchtap="quickSub">−</view>
+                    <text class="step-qty">{{dish.qty}}</text>
+                    <view class="step-btn plus" data-id="{{dish._id}}" catchtap="quickAdd">+</view>
+                  </view>
+                </view>
+              </view>
+            </view>
+          </view>
+        </view>
+      </view>
+    </view>
+  </scroll-view>
+
+  <view class="cart-bar {{cartCount ? '' : 'is-empty'}}" wx:if="{{!dishSheetShow}}">
+    <view class="cart-btn" bindtap="openCart">
+      <image class="cart-icon" src="/images/icons/cart-white.svg" mode="aspectFit" />
+      <text class="cart-badge" wx:if="{{cartCount}}">{{cartCount}}</text>
+    </view>
+    <view class="cart-sum">
+      <text class="cart-total">{{cartTotalText}}</text>
+      <text class="cart-hint">{{cartCount ? '共 ' + cartCount + ' 件' : '看看想吃点什么'}}</text>
+    </view>
+    <view class="cart-go" bindtap="checkout">去结算</view>
+  </view>
+
+  <dish-sheet show="{{dishSheetShow}}" dish="{{sheetDish}}" bind:close="closeDish" bind:add="addFromSheet" />
+  <cart-sheet show="{{cartSheetShow}}" cart="{{cart}}" count="{{cartCount}}" bind:close="closeCart" bind:step="cartStep" bind:clear="clearCart" />
+</view>

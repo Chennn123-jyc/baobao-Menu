@@ -1,0 +1,40 @@
+<view class="sheet-layer {{show ? 'is-open' : ''}}">
+  <view class="sheet-mask" bindtap="close"></view>
+  <view class="sheet" wx:if="{{dish}}">
+    <view class="sheet-close" bindtap="close">
+      <text class="sheet-close-x">×</text>
+    </view>
+
+    <scroll-view class="sheet-body" scroll-y>
+      <image class="detail-media" src="{{dish.img}}" mode="aspectFill" />
+      <view class="detail-main">
+        <view class="detail-head">
+          <text class="detail-name">{{dish.name}}</text>
+          <text class="price detail-price"><text class="price-yen">¥</text>{{dish.price}}</text>
+        </view>
+        <view class="detail-desc">{{dish.desc}}</view>
+        <view class="detail-meta">
+          <text class="tag {{tag.cls}}" wx:for="{{dish.tagList}}" wx:for-item="tag" wx:key="t">{{tag.t}}</text>
+        </view>
+        <view class="spec-group" wx:for="{{groups}}" wx:for-index="gi" wx:key="name">
+          <view class="spec-title">{{item.name}}</view>
+          <view class="spec-choices">
+            <view class="chip {{c.on ? 'is-on' : ''}}" wx:for="{{item.choices}}" wx:for-item="c" wx:key="val" data-gi="{{gi}}" data-val="{{c.val}}" bindtap="pickSpec">{{c.val}}</view>
+          </view>
+        </view>
+      </view>
+    </scroll-view>
+
+    <view class="sheet-foot">
+      <view class="btn btn-block is-disabled" wx:if="{{dish.soldOut}}">今日已售罄</view>
+      <block wx:else>
+        <view class="stepper">
+          <view class="step-btn minus" data-delta="-1" bindtap="step">−</view>
+          <text class="step-qty">{{qty}}</text>
+          <view class="step-btn plus" data-delta="1" bindtap="step">+</view>
+        </view>
+        <view class="btn btn-primary btn-block" bindtap="add">加入购物车 · {{totalText}}</view>
+      </block>
+    </view>
+  </view>
+</view>

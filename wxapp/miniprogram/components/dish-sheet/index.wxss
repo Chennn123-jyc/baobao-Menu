@@ -1,0 +1,57 @@
+@import "../../styles/common.wxss";
+
+.sheet-close-x {
+  color: #fff;
+  font-size: 36rpx;
+  line-height: 1;
+}
+
+.detail-media {
+  width: 100%;
+  height: 500rpx;
+  background: var(--bg-subtle);
+}
+.detail-main {
+  padding: 32rpx 40rpx 40rpx;
+}
+.detail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24rpx;
+}
+.detail-name {
+  font-size: 40rpx;
+  font-weight: 700;
+  line-height: 1.3;
+}
+.detail-price {
+  flex: none;
+  font-size: 40rpx;
+}
+.detail-desc {
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+.detail-meta {
+  margin-top: 20rpx;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12rpx;
+}
+.spec-group {
+  margin-top: 36rpx;
+}
+.spec-title {
+  margin-bottom: 16rpx;
+  font-size: 26rpx;
+  font-weight: 600;
+  color: var(--ink-2);
+}
+.spec-choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}

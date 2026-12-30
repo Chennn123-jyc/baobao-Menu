@@ -1,0 +1,78 @@
+/**app.wxss：设计令牌 + 基础重置。共享组件样式在 styles/common.wxss**/
+
+page {
+  /* 背景与线条 */
+  --bg-page: #F6F0E6;
+  --bg-card: #FFFFFF;
+  --bg-muted: #FAF6EF;
+  --bg-subtle: #EFE6D8;
+  --line: #ECE2D2;
+  --line-strong: #DCCEB8;
+
+  /* 文字 */
+  --ink: #2A231D;
+  --ink-2: #5C5247;
+  --ink-3: #7F7266;
+
+  /* 品牌与语义色 */
+  --brand: #C9481F;
+  --brand-strong: #AE3A15;
+  --brand-soft: #FBE9E1;
+  --accent: #E09422;
+  --accent-soft: #FCF0D8;
+  --accent-ink: #7A4A08;
+  --herb: #4F7D53;
+  --herb-soft: #E4EFE4;
+
+  /* 圆角 */
+  --r-xs: 12rpx;
+  --r-sm: 20rpx;
+  --r-md: 28rpx;
+  --r-lg: 40rpx;
+  --r-xl: 56rpx;
+  --r-pill: 999rpx;
+
+  /* 阴影：暖色投影，避免灰黑 */
+  --shadow-sm: 0 4rpx 16rpx rgba(74, 52, 30, 0.06);
+  --shadow-md: 0 16rpx 48rpx rgba(74, 52, 30, 0.10);
+  --shadow-lg: 0 36rpx 88rpx rgba(74, 52, 30, 0.18);
+
+  /* 标题用的衬线字体 */
+  --font-display: "Songti SC", "STSong", "Noto Serif SC", "Source Han Serif SC", "STZhongsong", "SimSun", serif;
+
+  background-color: var(--bg-page);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "HarmonyOS Sans SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+  font-size: 28rpx;
+  line-height: 1.5;
+}
+
+view,
+text,
+scroll-view,
+image,
+input,
+textarea,
+button {
+  box-sizing: border-box;
+}
+
+image {
+  display: block;
+}
+
+button {
+  margin: 0;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  font-size: inherit;
+  font-weight: inherit;
+  line-height: inherit;
+  color: inherit;
+}
+
+button::after {
+  border: none;
+}
